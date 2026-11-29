@@ -1,13 +1,11 @@
 DB setup
-Level generation logic
-Fix blendin setting (level 2)
+User & Level DB tracking
 Points Logic
-CI/CD pipeline
 Score sharing, game session
+CI/CD pipeline
 //-------
 Accounts page
 Grid fill logic (singular number to find instead of whole combo)?
-
 Life bar?
 Make colorBlind boxes
 Add blend-in level???
