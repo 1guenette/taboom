@@ -435,16 +435,13 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
                  </Animated.Text>
       <View style={styles.boardPanel}>
         
-        <Text style={styles.status}>{[displayCombo()]}</Text>
-
-        {/* Both slots keep their height even while empty, so the board stays
-            put whether the timer is running or a win/lose message is showing. */}
-        <View style={styles.timerSlot}>{displayTimer()}</View>
+                <View style={styles.timerSlot}>{displayTimer()}</View>
         <View style={styles.messageSlot}>
           {displayGameOver()}
           {displayWinSign()}
         </View>
 
+        <Text style={styles.status}>{[displayCombo()]}</Text>
         <View
           style={styles.boardArea}
           onLayout={({ nativeEvent }) => {
