@@ -241,7 +241,12 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
   }
 
   function displayCombo(){
-    return combo.map((v, i)=>{return <Text key={i} style={{"color": levelSettings.textColorSetting ? BUTTON_TEXT_COLORS[v.textColor] : "white" }}>{v.number}</Text>})
+    return combo.map((v, i)=> {
+      if (i == 0) {
+        return <Text key={i} style={{"color": levelSettings.textColorSetting ? BUTTON_TEXT_COLORS[v.textColor] : "white", "fontSize": 36 }}>{v.number}</Text>
+      }
+      return <Text key={i} style={{"color": levelSettings.textColorSetting ? BUTTON_TEXT_COLORS[v.textColor] : "white", "fontSize": 18 }}>{v.number}</Text>
+    })
   }
   
 
