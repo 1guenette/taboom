@@ -157,7 +157,6 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
 
   // Replaces the CSS `status-pulse` keyframe animation.
   useEffect( () => {
-    console.log("======GET_ALL")
     getAll().then((rows) => {
       // console.log("===-----")
       // console.log(rows)
@@ -331,12 +330,8 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
   }
 
   function calculatePoints(){
-    console.log("+++++++++")
-    console.log(levelSettings)
-    console.log(timerRef.current?.getCurrentTimeMS())
     //(1-(time_left/given_time)) * (combo_length) * (no_color:1 | color: 1.2 | background_color: 1.5 ) * (no_switch: 1 | switch: 1.5) * (no_bomb:1 | bomb: 1.1)
 
-    //let colorWeight = levelSettings.colorBoxSetting ? 2 : (levelSettings.textColorSetting ? 1.2 : 1)
     let refillWeight = levelSettings.refillGridSetting ? 2 : 1
     let bombWeight = levelSettings.bombSetting ? 1.1 : 1
     let resetTimerWeight = levelSettings.resetTimerSetting ? 0.5 : 1
@@ -366,43 +361,33 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
     outputRange: [4, 14],
   });
 
-  function displayTimer(){
-    if(!exploding ){
-      return (<Animated.Text >
-        <Timer onTimout={handleLose} pause={false} ref={timerRef} duration={durationSetting}/>
-        </Animated.Text>)
-    }
+  function displayTimer() {
+    if (exploding) return null;
+    // Stays mounted (only hidden) on a win, because calculatePoints reads timerRef
+    return (
+      <View style={levelWin && styles.hidden}>
+        <Timer onTimout={handleLose} pause={false} ref={timerRef} duration={durationSetting} />
+      </View>
+    );
   }
 
-  function displayGameOver(){
-
-    if(exploding){
-      return (<Animated.Text>
-                    <Text style={styles.status}>
-                    Game Over
-                    </Text>
-                 </Animated.Text>)
-    }
+  function displayGameOver() {
+    if (!exploding) return null;
+    return <Text style={[styles.resultTitle, styles.loseTitle]}>Game over</Text>;
   }
 
   function displayWinSign() {
-    if (levelWin) {
-      return (
-        <>
-          <Animated.Text>
-            <Text style={styles.status}>
-              You Win!
-            </Text>
-          </Animated.Text>
-
-          <Animated.Text>
-            <Text style={styles.status}>
-              Score: {calculatePoints()}
-            </Text>
-          </Animated.Text>
-        </>
-      )
-    }
+    if (!levelWin) return null;
+    return (
+      <View style={styles.result}>
+        <Animated.Text
+          style={[styles.resultTitle, styles.winTitle, { transform: [{ scale: pulseScale }] }]}
+        >
+          You win!
+        </Animated.Text>
+        <Text style={styles.score}>Score: {Math.round(calculatePoints()).toLocaleString()}</Text>
+      </View>
+    );
   }
 
 
@@ -468,11 +453,11 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
                  </Animated.Text>
       <View style={styles.boardPanel}>
         
-                <View style={styles.timerSlot}>{displayTimer()}</View>
-        <View style={styles.messageSlot}>
-          {displayGameOver()}
-          {displayWinSign()}
-        </View>
+<View style={styles.hud}>
+  {displayTimer()}
+  {displayGameOver()}
+  {displayWinSign()}
+</View>
 
         <Text style={styles.status}>{[displayCombo()]}</Text>
         <View
@@ -629,14 +614,6 @@ const styles = StyleSheet.create({
     color: "#e8eaf6",
     letterSpacing: 0.4,
   },
-  timerSlot: {
-    height: TIMER_SLOT_HEIGHT,
-    justifyContent: "center",
-  },
-  messageSlot: {
-    height: MESSAGE_SLOT_HEIGHT,
-    justifyContent: "center",
-  },
   statusWin: {
     fontSize: 20,
     fontWeight: "700",
@@ -715,4 +692,11 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     letterSpacing: 0.3,
   },
+    hud: { height: 72, alignItems: "center", justifyContent: "center" },
+  hidden: { display: "none" },
+  result: { alignItems: "center" },
+  resultTitle: { fontSize: 28, lineHeight: 34, fontWeight: "800" },
+  winTitle: { color: "#2bc405" },
+  loseTitle: { color: "#ff5c6c" },
+  score: { fontSize: 16, lineHeight: 22, color: "#e8eaf6", fontVariant: ["tabular-nums"] },
 });
