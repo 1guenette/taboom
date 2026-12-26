@@ -59,6 +59,12 @@ Level Variables:
  npx expo export -p web
 
 
- ## SQLITE
+## SQLITE
  
- Find localhoust db source:  ```find ~/Library/Developer/CoreSimulator/Devices/ -name "*.db"```
+ Find localhost db source:  ```find ~/Library/Developer/CoreSimulator/Devices/ -name "*.db"```
+
+
+
+## Scoring Algorithm
+
+(1-(time_left/given_time)) * (combo_length) * (no_color:1 | color: 1.2 | background_color: 1.5 ) * (no_switch: 1 | switch: 1.5) * (no_bomb:1 | bomb: 1.1)

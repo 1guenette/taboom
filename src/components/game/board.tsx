@@ -159,8 +159,9 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
   useEffect( () => {
     console.log("======GET_ALL")
     getAll().then((rows) => {
-      console.log("===-----")
-      console.log(rows)});
+      // console.log("===-----")
+      // console.log(rows)
+    });
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
@@ -329,6 +330,23 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
     setStarted(false)
   }
 
+  function calculatePoints(){
+    console.log("+++++++++")
+    console.log(levelSettings)
+    console.log(timerRef.current?.getCurrentTimeMS())
+    //(1-(time_left/given_time)) * (combo_length) * (no_color:1 | color: 1.2 | background_color: 1.5 ) * (no_switch: 1 | switch: 1.5) * (no_bomb:1 | bomb: 1.1)
+
+    //let colorWeight = levelSettings.colorBoxSetting ? 2 : (levelSettings.textColorSetting ? 1.2 : 1)
+    let refillWeight = levelSettings.refillGridSetting ? 2 : 1
+    let bombWeight = levelSettings.bombSetting ? 1.1 : 1
+    let resetTimerWeight = levelSettings.resetTimerSetting ? 0.5 : 1
+    let colorWeight = levelSettings.textColorSetting && levelSettings.colorBoxSetting ? 3 : 1
+    
+    let score = (timerRef.current?.getCurrentTimeMS() / levelSettings.durationSetting) * levelSettings.comboLength * levelSettings.gridLengthSetting 
+    * colorWeight * refillWeight * bombWeight * resetTimerWeight * 100
+    console.log(score)
+    return score
+  } 
   function handleWin() {
     const nextConfetti = makeConfetti(colorsWin);
     setLevelWin(true)
@@ -367,13 +385,23 @@ export default function Board({levelSettings, freePlay = false} : {levelSettings
     }
   }
 
-  function displayWinSign(){
-    if(levelWin){
-      return(<Animated.Text>
-                    <Text style={styles.status}>
-                    You Win!
-                    </Text>
-                 </Animated.Text>)
+  function displayWinSign() {
+    if (levelWin) {
+      return (
+        <>
+          <Animated.Text>
+            <Text style={styles.status}>
+              You Win!
+            </Text>
+          </Animated.Text>
+
+          <Animated.Text>
+            <Text style={styles.status}>
+              Score: {calculatePoints()}
+            </Text>
+          </Animated.Text>
+        </>
+      )
     }
   }
 

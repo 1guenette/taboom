@@ -44,8 +44,11 @@ export default function Timer({ onTimout, pause, ref, duration }: TimerProps) {
         if (!api) return;
         api.pause()
         //setDisplayTimeout(true)
-
       },
+      getCurrentTimeMS(){
+        return timerRef.current?.state.timeDelta.total;
+      },
+      
       
       resetTimer(){
         setDisplayTimeout(false)
@@ -68,9 +71,10 @@ export default function Timer({ onTimout, pause, ref, duration }: TimerProps) {
 
 
 
-    function renderer({api, formatted}) {
+    function renderer({api, formatted, milliseconds, completed}) {
       //api.pause()
       let { hours, minutes, seconds } = formatted
+      const ms = String(milliseconds).padStart(3, "0");
       
       if (api.completed) 
         {
@@ -82,7 +86,7 @@ export default function Timer({ onTimout, pause, ref, duration }: TimerProps) {
             return (
                  <Animated.Text>
                     <Text style={styles.status}>
-                    {hours}:{minutes}:{seconds}
+                    {hours}:{minutes}:{seconds}:{ms}
                     </Text>
                  </Animated.Text>
                  
@@ -102,7 +106,7 @@ export default function Timer({ onTimout, pause, ref, duration }: TimerProps) {
                  
             </span> */}
             
-            {!displayTimout && <Countdown date={targetDate} renderer={renderer} onComplete={()=>{handleTimout()}} controlled={false} ref={timerRef} key={key}/>}
+            {!displayTimout && <Countdown date={targetDate} renderer={renderer} onComplete={()=>{handleTimout()}} controlled={false} precision={3} intervalDelay={10}  ref={timerRef} key={key}/>}
           </>)
     
 

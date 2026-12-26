@@ -48,6 +48,8 @@ export default function Game() {
     "comboLength": 5,
   })
 
+  const [score, setScore] = useState<number>(0)
+
   // The back button floats over the content, so the top inset also has to clear it.
   const contentPlatformStyle = Platform.select({
     web: {
