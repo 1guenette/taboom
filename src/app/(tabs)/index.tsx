@@ -45,7 +45,7 @@ export default function HomeScreen() {
                 pressed && styles.resetButtonPressed,
               ]}
             >
-              <Text style={styles.resetButtonText}>Play</Text>
+              <Text style={styles.resetButtonText}>PLAY</Text>
             </Pressable>
         </View>
 
