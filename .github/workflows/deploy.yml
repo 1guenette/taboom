@@ -22,5 +22,6 @@ jobs:
             nvm use 22
             cd ~/taboom
             git pull origin main
+            npm ci
             npx expo export -p web
             pm2 restart taboom-web
